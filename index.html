@@ -7,6 +7,18 @@
 <meta name="description" content="">
 <meta name="theme-color" content="#070c17">
 <meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BismarckCode">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="BismarckCode — тексты по вашим идеям">
+<meta property="og:description" content="Посты для Telegram-каналов по вашим идеям, ведение каналов и любая работа с текстом, включая перевод с помощью ИИ.">
+<meta property="og:url" content="https://codesbismarck.github.io/Siting/">
+<meta property="og:image" content="https://codesbismarck.github.io/Siting/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://codesbismarck.github.io/Siting/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%234f8cff'/%3E%3Cstop offset='1' stop-color='%239b6bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url%28%23g%29'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='700' text-anchor='middle' fill='white' font-family='Arial%2Csans-serif'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap&subset=cyrillic" rel="stylesheet">
@@ -102,6 +114,14 @@ footer{padding:48px 0 100px;color:var(--mute);font-size:14px;text-align:center}
 .qr{margin:8px 0 0;text-align:center}.qr img{width:170px;max-width:100%;height:auto;border-radius:18px;display:block;margin:0 auto 10px}.qr figcaption{font-size:13.5px;color:var(--mute)}
 @media(max-width:900px){#price .grid{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){#price .grid{grid-template-columns:1fr}}
+.faq{display:grid;gap:10px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 22px;transition:border-color .2s}
+.faq details[open]{border-color:var(--ac)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 28px 18px 0;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--ac)}
+.faq details[open] summary::after{content:"\2212"}
+.faq p{margin:0;padding:0 0 20px;color:var(--mute);font-size:16px}
 </style>
 </head>
 <body>
@@ -120,7 +140,7 @@ const D={
 ru:{
 title:"BismarckCode — копирайтер и редактор Telegram-каналов, любые работы с текстом и техподдержка",
 desc:"Пишу посты для Telegram-каналов по вашим идеям, веду каналы, беру любую работу с текстом: редактура, рерайт, перевод с ИИ и ручной вычиткой. Пять лет опыта в технической поддержке.",
-nav:[["services","Каналы"],["texts","Тексты"],["price","Цены"],["works","Примеры"],["contact","Связаться"]],
+nav:[["services","Каналы"],["texts","Тексты"],["price","Цены"],["works","Примеры"],["faq","Вопросы"],["contact","Связаться"]],
 sub:"Копирайтер и редактор Telegram-каналов, 5 лет практики",
 h1:"Ваша идея. Мой текст. Пост, который дочитают.",
 lead:"Я BismarckCode. <b>Пишу посты по вашим идеям</b> и в вашей интонации, веду каналы целиком. А ещё беру <b>любую работу с текстом</b>, от редактуры до перевода с помощью ИИ.",
@@ -136,6 +156,8 @@ wH:"Примеры работ",wI:"Посты и тексты, которые я
 prH:"Цены",prI:"Ориентиры «от». Точную стоимость называю после уточнения задачи.",ord:"Заказать",
 px:[["Пост по идее","от 500 ₽","Один пост из вашего голосового или тезисов, с правками."],["Ведение канала","от 15 000 ₽ в месяц","Контент-план, посты и публикация. Объём обсуждаем."],["Перевод с ИИ","от 300 ₽ за 1000 знаков","Перевод с ручной вычиткой смысла и терминов."],["Редактура и рерайт","от 200 ₽ за 1000 знаков","Структура, стиль, опечатки, пунктуация."]],
 qc:"Наведите камеру, откроется Telegram",
+fqH:"Частые вопросы",
+fq:[["Как начать?","Напишите в Telegram или заполните форму ниже. Достаточно темы и срока, а идею можно прислать голосовым."],["Сколько это стоит?","Ориентиры есть в разделе цен. Точную стоимость называю после того, как пойму задачу."],["Как быстро будет готово?","Сроки обсуждаем после уточнения задачи и договариваемся до начала работы."],["Что если текст не попал в мой стиль?","Дорабатываем по вашим комментариям, пока текст не станет вашим."],["Перевод с ИИ не будет звучать как машинный?","Перевожу ИИ-инструментами и вычитываю вручную: проверяю смысл, термины и интонацию, чтобы текст не звучал как машинный."],["Вы сами публикуете посты?","Для каналов могу опубликовать сам. Если удобнее, отдам готовый текст."],["Вы что-то придумываете за меня?","Нет, идея остаётся вашей. Если в ней чего-то не хватает, уточняю."],["Вы работаете только с Telegram?","Нет. Беру любые тексты: сайты, статьи, сценарии, рассылки, редактуру и расшифровки."]],
 pH:"Как я работаю",
 pr:[["Идея или задача","Присылаете как удобно: голосовое, тезисы, ссылку или текст на правку."],["Уточнение","Пара вопросов про аудиторию, цель и тон, договариваемся о сроках."],["Текст","Пишу, редактирую или перевожу и присылаю в срок."],["Правки и публикация","Дорабатываем по комментариям. Для каналов могу опубликовать сам."]],
 uH:"Пять лет на линии поддержки",uI:"Разбираю чужие проблемы спокойно и объясняю простым языком, чтобы человек не вернулся с тем же вопросом.",
@@ -151,7 +173,7 @@ foot:"BismarckCode · тексты для Telegram-каналов и техни�
 en:{
 title:"BismarckCode — Telegram channel copywriter & editor, any text work, tech support",
 desc:"I write Telegram posts from your ideas, run channels, and take on any text work: editing, rewriting, AI-assisted translation with a manual proofread. Five years in technical support.",
-nav:[["services","Channels"],["texts","Text work"],["price","Prices"],["works","Examples"],["contact","Contact"]],
+nav:[["services","Channels"],["texts","Text work"],["price","Prices"],["works","Examples"],["faq","FAQ"],["contact","Contact"]],
 sub:"Telegram channel copywriter and editor, 5 years of practice",
 h1:"Your idea. My text. A post people actually read.",
 lead:"I'm BismarckCode. I <b>write posts from your ideas</b>, in your voice, and run channels end to end. I also take <b>any work with text</b>, from editing to AI-assisted translation.",
@@ -167,6 +189,8 @@ wH:"Examples of my work",wI:"The posts and texts I've already written are collec
 prH:"Prices",prI:"“From” guidelines. I name the exact cost once I understand the task.",ord:"Order",
 px:[["Post from an idea","from $8","One post from your voice note or bullet points, edits included."],["Channel management","from $200 per month","Content plan, posts and publishing. We agree on the volume."],["AI translation","from $5 per 1,000 characters","Translation with a manual check of meaning and terms."],["Editing and rewriting","from $4 per 1,000 characters","Structure, style, typos, punctuation."]],
 qc:"Point your camera, Telegram will open",
+fqH:"Frequently asked questions",
+fq:[["How do I get started?","Message me on Telegram or fill in the form below. A topic and a deadline are enough, and you can send the idea as a voice note."],["How much does it cost?","The prices section gives guidelines. I name the exact cost once I understand the task."],["How fast will it be ready?","We discuss the timing after clarifying the task and agree on it before I start."],["What if the text doesn't match my style?","We refine it based on your comments until the text feels like yours."],["Won't an AI translation sound machine-made?","I translate with AI tools and proofread by hand, checking meaning, terms and tone so it doesn't sound machine-made."],["Do you publish the posts yourself?","For channels I can publish them myself. If you prefer, I hand over the finished text."],["Do you make things up for me?","No, the idea stays yours. If something is missing, I ask."],["Do you only work with Telegram?","No. I take any text work: websites, articles, scripts, newsletters, editing and transcripts."]],
 pH:"How I work",
 pr:[["Idea or task","Send it however suits you: a voice note, bullet points, a link or a text to edit."],["Clarifying","A couple of questions about audience, goal and tone, then we agree on deadlines."],["The text","I write, edit or translate and deliver on time."],["Edits and publishing","We refine based on your comments. For channels I can publish it myself."]],
 uH:"Five years on the support line",uI:"I handle other people's problems calmly and explain in plain language, so the person doesn't come back with the same question.",
@@ -199,6 +223,7 @@ $("main").innerHTML=`<div class="hero"><div><p class="sub">${t.sub}</p><h1>${t.h
 +sec("price",t.prH,t.prI,`<div class="grid">${t.px.map(([n,p,d],i)=>`<div class="card px"><h3>${n}</h3><div class="pv">${p}</div><p>${d}</p><button type="button" class="btn o" data-t="${i}">${t.ord}</button></div>`).join("")}</div>`)
 +sec("process",t.pH,"",`<div class="grid steps">${cards(t.pr)}</div>`)
 +sec("support",t.uH,t.uI,`<div class="grid">${cards(t.sup)}</div>`)
++sec("faq",t.fqH,"",`<div class="faq">${t.fq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>`)
 +sec("contact",t.cH,t.cI,`<div class="contact"><div class="ways">${ways}</div>${form}</div>`);
 const msg=()=>{const n=$("#fn").value.trim(),m=$("#fm").value.trim(),d=$("#fd").value.trim();
 return (n?`${t.hi} ${n}.\n`:"")+`${t.tp}: ${$("#ft").value}\n${t.tk}: ${m}`+(d?`\n${t.dl}: ${d}`:"")};
