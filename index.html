@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BismarckCode</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#070c17">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{color-scheme:dark light;--bg:#070c17;--bg2:#0d1526;--card:rgba(255,255,255,.045);--card2:rgba(255,255,255,.03);--line:rgba(255,255,255,.1);--ink:#eef2fa;--mute:#93a0b6;--ac:#4f8cff;--ac2:#9b6bff;--acb:rgba(79,140,255,.16);--a1:rgba(79,140,255,.32);--a2:rgba(155,107,255,.2);--g:linear-gradient(135deg,#4f8cff,#9b6bff);--sh:0 12px 40px -12px rgba(79,140,255,.65)}
+@media(prefers-color-scheme:light){:root{--bg:#f3f5fb;--bg2:#fff;--card:#fff;--card2:rgba(255,255,255,.65);--line:#e2e7f1;--ink:#0c1424;--mute:#5b6980;--acb:#e7efff;--a1:rgba(79,140,255,.2);--a2:rgba(155,107,255,.14);--sh:0 12px 32px -12px rgba(79,140,255,.55)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--ink);font:17px/1.65 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 540px at 85% -8%,var(--a1),transparent 70%),radial-gradient(700px 480px at -5% 12%,var(--a2),transparent 70%),var(--bg);background-repeat:no-repeat;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,.logo,.steps .card::before{font-family:"Unbounded","Onest",system-ui,sans-serif}
+header{position:sticky;top:10px;z-index:5;padding:0 12px;margin-top:10px}
+header .w{max-width:1080px;display:flex;align-items:center;gap:16px;height:58px;padding:0 10px 0 24px;border:1px solid var(--line);border-radius:99px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(14px)}
+.logo{font-weight:600;text-decoration:none;margin-right:auto;font-size:16px;letter-spacing:-.01em}
+nav{display:flex;gap:6px;font-size:15px}nav a{text-decoration:none;color:var(--mute);padding:7px 13px;border-radius:99px;transition:.2s}nav a:hover{color:var(--ink);background:var(--card)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;padding:3px;gap:2px}
+.lang button{border:0;background:none;color:var(--mute);padding:6px 12px;border-radius:99px;font:600 13px inherit;font-family:inherit;cursor:pointer;transition:.2s}
+.lang button[aria-pressed=true]{background:var(--g);color:#fff}
+.btn{display:inline-block;background:var(--g);color:#fff;text-decoration:none;border:0;border-radius:99px;padding:14px 26px;font:600 16px inherit;font-family:inherit;cursor:pointer;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.o:hover{border-color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.hero{padding:84px 0 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.sub{display:inline-block;color:var(--mute);font-size:14px;margin:0 0 22px;padding:6px 15px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+h1{font-size:clamp(32px,4.9vw,56px);line-height:1.1;font-weight:600;margin:0 0 22px;letter-spacing:-.03em}
+.lead{color:var(--mute);margin:0 0 32px;max-width:50ch;font-size:18px}.lead b{color:var(--ink);font-weight:600}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.chat{background:var(--card2);border:1px solid var(--line);border-radius:26px;padding:0 18px 20px;display:grid;gap:12px;font-size:15.5px;backdrop-filter:blur(10px);box-shadow:0 30px 80px -30px rgba(79,140,255,.5);transform:rotate(1.2deg)}
+.chat::before{content:"BismarckCode";font-weight:600;padding:18px 0 14px 28px;margin:0 -18px 6px;padding-left:46px;border-bottom:1px solid var(--line);background:radial-gradient(circle at 26px 50%,#35d07f 5px,transparent 6px)}
+.m{padding:12px 16px;border-radius:20px;max-width:92%;animation:pop .6s cubic-bezier(.2,.9,.3,1.2) both}
+.m:nth-child(1){animation-delay:.2s}.m:nth-child(2){animation-delay:.9s}
+.me{background:var(--g);color:#fff;justify-self:end;border-bottom-right-radius:6px}
+.bot{background:var(--bg2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m small{display:block;color:var(--mute);margin-top:8px;font-size:13px}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+section{padding:72px 0 0}
+h2{font-size:clamp(24px,3.4vw,38px);line-height:1.15;font-weight:600;margin:0 0 14px;letter-spacing:-.025em}
+.intro{color:var(--mute);margin:0 0 34px;max-width:58ch;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{border-color:var(--ac);transform:translateY(-3px)}
+.card::before{content:var(--i,none);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--acb);font-size:21px;margin-bottom:16px}
+.card h3{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-.01em}.card p{margin:0;color:var(--mute);font-size:15.5px}
+#services .grid,#support .grid{grid-template-columns:repeat(3,1fr)}
+#services .grid>.card:nth-child(1),#services .grid>.card:nth-child(4),#services .grid>.card:nth-child(5){grid-column:span 2}
+#services .grid>.card:nth-child(1){background:var(--g);border-color:transparent;color:#fff;box-shadow:var(--sh)}
+#services .grid>.card:nth-child(1) p{color:rgba(255,255,255,.88)}#services .grid>.card:nth-child(1)::before{background:rgba(255,255,255,.22)}
+#services .grid>.card:nth-child(1){--i:"💬"}#services .grid>.card:nth-child(2){--i:"🗂️"}#services .grid>.card:nth-child(3){--i:"🚀"}#services .grid>.card:nth-child(4){--i:"✍️"}#services .grid>.card:nth-child(5){--i:"🧭"}#services .grid>.card:nth-child(6){--i:"📣"}
+#support .grid>.card:nth-child(1){--i:"🎧"}#support .grid>.card:nth-child(2){--i:"🔎"}#support .grid>.card:nth-child(3){--i:"📨"}#support .grid>.card:nth-child(4){--i:"📚"}#support .grid>.card:nth-child(5){--i:"🧩"}#support .grid>.card:nth-child(6){--i:"🕊️"}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.two .card:first-child{background:none;border-style:dashed}
+.two .card:last-child{background:linear-gradient(135deg,var(--acb),transparent)}
+.two ul{margin:12px 0 0;padding:0;list-style:none;color:var(--mute);display:grid;gap:8px}
+.two li{padding-left:26px;position:relative}
+.two li::before{position:absolute;left:0;color:var(--ac);font-weight:700}
+.two .card:first-child li::before{content:"○"}.two .card:last-child li::before{content:"✓"}
+#texts .grid{grid-template-columns:1fr 1fr;column-gap:56px;row-gap:0}
+#texts .card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0;transform:none}
+#texts .card:hover h3{color:var(--ac)}
+#texts .card:first-child{grid-column:1/-1;background:linear-gradient(135deg,var(--acb),rgba(155,107,255,.12));border:1px solid var(--line);border-radius:24px;padding:30px;margin-bottom:14px}
+#texts .card:first-child h3{font-size:22px}#texts .card:first-child p{font-size:17px;max-width:70ch}
+.steps{counter-reset:s;grid-template-columns:repeat(4,1fr)}
+.steps .card{counter-increment:s;background:none;border:0;border-top:2px solid var(--line);border-radius:0;padding:22px 8px 0 0;transform:none}
+.steps .card:hover{border-top-color:var(--ac)}
+.steps .card::before{content:counter(s,decimal-leading-zero);display:block;width:auto;height:auto;background:none;font-size:30px;font-weight:600;margin-bottom:12px;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+#support{margin:72px 0 0;padding:52px 40px 44px;background:var(--card2);border:1px solid var(--line);border-radius:34px}
+#contact{padding-bottom:30px}
+.contact{background:linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--g) border-box;border:1px solid transparent;border-radius:30px;padding:36px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;box-shadow:0 40px 90px -40px rgba(79,140,255,.55)}
+.ways{display:grid;gap:12px;align-content:start}
+.way{display:flex;align-items:center;width:100%;border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;background:var(--card);transition:.2s}
+.way:hover{border-color:var(--ac);background:var(--acb)}
+.way b{display:block;font-size:16px}.way span{color:var(--mute);font-size:14px}
+form{display:grid;gap:14px}
+label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 4px var(--acb)}
+textarea{min-height:120px;resize:vertical}
+#st{min-height:1.4em;font-size:14px;color:var(--mute);margin:0;white-space:pre-wrap}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--g);color:#fff;text-decoration:none;font-weight:600;border-radius:99px;padding:14px 22px;box-shadow:var(--sh);z-index:6;transition:transform .2s}.fab:hover{transform:translateY(-2px)}
+footer{padding:48px 0 100px;color:var(--mute);font-size:14px;text-align:center}
+@media(max-width:900px){nav{display:none}.hero,.two,.contact{grid-template-columns:1fr}.hero{padding-top:56px;gap:40px}.chat{transform:none}
+#services .grid,#support .grid,.steps{grid-template-columns:1fr 1fr}#services .grid>.card:nth-child(n){grid-column:auto}#services .grid>.card:nth-child(1){grid-column:1/-1}
+#support{padding:36px 22px}}
+@media(max-width:620px){#services .grid,#support .grid,.steps,#texts .grid{grid-template-columns:1fr}.contact{padding:24px 18px}header .w{padding-left:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo" href="#top">BismarckCode</a>
+<nav id="nav"></nav>
+<div class="lang" role="group" aria-label="Language"><button data-l="ru">RU</button><button data-l="en">EN</button></div>
+</div></header>
+<main id="top" class="w"></main>
+<footer><div class="w" id="foot"></div></footer>
+<a class="fab" id="fab" href="https://t.me/emminovv" target="_blank" rel="noopener"></a>
+
+<script>
+const TG="emminovv";
+const D={
+ru:{
+title:"BismarckCode — копирайтер и редактор Telegram-каналов, любые работы с текстом и техподдержка",
+desc:"Пишу посты для Telegram-каналов по вашим идеям, веду каналы, беру любую работу с текстом: редактура, рерайт, перевод с ИИ и ручной вычиткой. Пять лет опыта в технической поддержке.",
+nav:[["services","Каналы"],["texts","Любые тексты"],["process","Как работаю"],["support","Тех-поддержка"],["contact","Связаться"]],
+sub:"Копирайтер и редактор Telegram-каналов, 5 лет практики",
+h1:"Ваша идея. Мой текст. Пост, который дочитают.",
+lead:"Я BismarckCode. <b>Пишу посты по вашим идеям</b> и в вашей интонации, веду каналы целиком. А ещё беру <b>любую работу с текстом</b>, от редактуры до перевода с помощью ИИ.",
+b1:"Обсудить задачу",b2:"Что я делаю",
+chat:[["me","Идея: клиенты бросали корзину на оплате, мы убрали регистрацию, и стало лучше. Сделай пост?"],["bot","<b>Корзину бросают не из-за цены.</b><br>Каждый третий покупатель уходил на шаге «Создайте аккаунт». Мы убрали его, и оплат стало заметно больше.<small>Идея ваша. Текст мой.</small>"]],
+sH:"Работаю с каналами",sI:"Подключаюсь на любом этапе: помочь с парой постов или взять канал целиком.",
+svc:[["Тексты по вашим идеям","Голосовое, тезисы или поток мыслей превращаю в готовый пост, сохраняя вашу интонацию."],["Ведение каналов","Контент-план, написание, оформление и публикация. Канал выходит регулярно и звучит одним голосом."],["Запуск канала с нуля","Позиционирование, название, описание, рубрикатор и первые посты, которые задают тон."],["Редактура постов","Вы пишете сами, я довожу до ума: убираю воду, чиню структуру, усиливаю первую строку."],["Контент-стратегия","Тон голоса, темы, частота публикаций и понятная логика того, что и зачем выходит."],["Реклама и интеграции","Тексты для посевов и рекламы в других каналах, которые читаются как пост, а не как баннер."]],
+iH:"Идея остаётся вашей. Слова беру на себя.",
+iL:[["Что вы присылаете",["Голосовое на шесть минут","Три тезиса в заметках","Ссылку и «хочу так же, но про нас»","Скриншот переписки с клиентом","Просто тему и дедлайн"]],["Что получаете",["Готовый пост в вашей интонации","Первую строку, которая цепляет","Оформление под Telegram","Правки, пока текст не станет вашим"]]],
+tH:"Беру любую работу, связанную с текстом",tI:"Telegram основная площадка, но не единственная. Если в задаче есть слова, скорее всего, я помогу.",
+txt:[["Перевод с помощью ИИ","Перевожу ИИ-инструментами и вычитываю вручную: смысл, термины и интонация остаются на месте, текст не звучит как машинный."],["Редактура и корректура","Структура, логика, стиль, опечатки и пунктуация."],["Рерайт и адаптация","Пересказываю своими словами и адаптирую под площадку и аудиторию."],["Продающие тексты","Лендинги, рассылки, офферы и рекламные объявления."],["Статьи и лонгриды","Превращаю экспертизу в текст, который сохраняют и пересылают."],["Тексты для сайтов","Главные страницы, описания услуг, карточки товаров."],["Сценарии для видео","Ролики, рилсы и подкасты: структура, подводки, реплики."],["Расшифровка и конспекты","Из аудио и видео в аккуратный текст, выжимку или пост."]],
+pH:"Как я работаю",
+pr:[["Идея или задача","Присылаете как удобно: голосовое, тезисы, ссылку или текст на правку."],["Уточнение","Пара вопросов про аудиторию, цель и тон, договариваемся о сроках."],["Текст","Пишу, редактирую или перевожу и присылаю в срок."],["Правки и публикация","Дорабатываем по комментариям. Для каналов могу опубликовать сам."]],
+uH:"Пять лет на линии поддержки",uI:"Разбираю чужие проблемы спокойно и объясняю простым языком, чтобы человек не вернулся с тем же вопросом.",
+sup:[["Первая линия","Чат, почта и телефон. Уточняю детали и не заставляю повторять одно и то же."],["Диагностика","Нахожу причину, а не лечу симптом. Фиксирую, что уже пробовали."],["Эскалация","Передаю дальше с чётким описанием, чтобы коллегам не пришлось переспрашивать."],["База знаний и FAQ","Превращаю повторяющиеся вопросы в понятные статьи."],["Шаблоны ответов","Макросы и скрипты, которые звучат по-человечески."],["Спокойный тон","С недовольными клиентами без споров: признаю проблему и называю следующий шаг."]],
+cH:"Есть идея, задача с текстом или нужна поддержка?",cI:"Выберите удобный способ. Проще всего заполнить форму: она соберёт сообщение и откроет Telegram с готовым текстом, останется нажать «Отправить».",
+w:[["Написать в Telegram","@"+TG,"https://t.me/"+TG],["Голосовое","Можно сразу голосом, разберусь","https://t.me/"+TG]],
+copyU:"Скопировать @"+TG,
+fT:"Тема",ty:["Пост по моей идее","Ведение канала","Перевод с ИИ","Редактура или рерайт","Статья или лонгрид","Тех-поддержка","Другое"],
+fN:"Как к вам обращаться",fM:"Что нужно сделать",fD:"Срок (если есть)",fMp:"Коротко: о чём текст, для кого, где будет опубликован",
+send:"Открыть в Telegram",copy:"Скопировать сообщение",ok:"Сообщение скопировано",err:"Напишите пару слов о задаче",open:"Открываю Telegram…",
+hi:"Здравствуйте! Меня зовут",tp:"Тема",tk:"Задача",dl:"Срок",fab:"Написать в Telegram",
+foot:"BismarckCode · тексты для Telegram-каналов и техническая поддержка"},
+en:{
+title:"BismarckCode — Telegram channel copywriter & editor, any text work, tech support",
+desc:"I write Telegram posts from your ideas, run channels, and take on any text work: editing, rewriting, AI-assisted translation with a manual proofread. Five years in technical support.",
+nav:[["services","Channels"],["texts","Any text work"],["process","How I work"],["support","Tech support"],["contact","Contact"]],
+sub:"Telegram channel copywriter and editor, 5 years of practice",
+h1:"Your idea. My text. A post people actually read.",
+lead:"I'm BismarckCode. I <b>write posts from your ideas</b>, in your voice, and run channels end to end. I also take <b>any work with text</b>, from editing to AI-assisted translation.",
+b1:"Discuss your task",b2:"What I do",
+chat:[["me","Idea: customers kept abandoning checkout, we removed sign-up, and it got better. Can you turn this into a post?"],["bot","<b>Carts aren't abandoned because of price.</b><br>One in three buyers left at the “Create an account” step. We removed it, and payments rose noticeably.<small>Your idea. My text.</small>"]],
+sH:"Working with channels",sI:"I can join at any stage: help with a few posts or take over the whole channel.",
+svc:[["Posts from your ideas","A voice note, bullet points or a stream of thoughts becomes a finished post that keeps your tone."],["Channel management","Content plan, writing, formatting and publishing. The channel comes out regularly and sounds like one voice."],["Launching a channel","Positioning, name, description, content rubrics and first posts that set the tone."],["Post editing","You write, I polish: cut filler, fix structure, strengthen the first line."],["Content strategy","Tone of voice, topics, posting frequency and a clear logic of what goes out and why."],["Ads and integrations","Copy for ads in other channels that reads like a post, not a banner."]],
+iH:"The idea stays yours. I take care of the words.",
+iL:[["What you send",["A six-minute voice note","Three bullet points in your notes","A link and “I want this, but about us”","A screenshot of a client chat","Just a topic and a deadline"]],["What you get",["A finished post in your voice","A first line that hooks","Telegram-ready formatting","Edits until the text feels like yours"]]],
+tH:"Any work that involves text",tI:"Telegram is my main platform, not the only one. If the task has words in it, I can probably help.",
+txt:[["AI-assisted translation","I translate with AI tools and proofread by hand: meaning, terms and tone stay intact, and it doesn't sound machine-made."],["Editing and proofreading","Structure, logic, style, typos and punctuation."],["Rewriting and adaptation","Retelling in new words, adapted to the platform and audience."],["Sales copy","Landing pages, newsletters, offers and ads."],["Articles and long reads","I turn expertise into text people save and share."],["Website copy","Home pages, service descriptions, product cards."],["Video scripts","Videos, reels and podcasts: structure, intros, lines."],["Transcripts and notes","From audio and video to clean text, a summary or a post."]],
+pH:"How I work",
+pr:[["Idea or task","Send it however suits you: a voice note, bullet points, a link or a text to edit."],["Clarifying","A couple of questions about audience, goal and tone, then we agree on deadlines."],["The text","I write, edit or translate and deliver on time."],["Edits and publishing","We refine based on your comments. For channels I can publish it myself."]],
+uH:"Five years on the support line",uI:"I handle other people's problems calmly and explain in plain language, so the person doesn't come back with the same question.",
+sup:[["First line","Chat, email and phone. I ask for details and never make people repeat themselves."],["Diagnosis","I find the cause, not just treat the symptom, and note what was already tried."],["Escalation","I hand off with a clear description so colleagues don't have to ask again."],["Knowledge base and FAQ","I turn repeated questions into clear articles."],["Reply templates","Macros and scripts that sound human."],["Calm tone","No arguments with upset customers: I acknowledge the problem and name the next step."]],
+cH:"Got an idea, a text task or need support?",cI:"Pick whatever is easiest. The form builds a message and opens Telegram with it ready, so you only press Send.",
+w:[["Message on Telegram","@"+TG,"https://t.me/"+TG],["Voice message","Voice notes are fine, I'll sort it out","https://t.me/"+TG]],
+copyU:"Copy @"+TG,
+fT:"Topic",ty:["Post from my idea","Channel management","AI translation","Editing or rewriting","Article or long read","Tech support","Other"],
+fN:"Your name",fM:"What needs to be done",fD:"Deadline (if any)",fMp:"Briefly: what the text is about, who it's for, where it will be published",
+send:"Open in Telegram",copy:"Copy message",ok:"Message copied",err:"Write a few words about the task",open:"Opening Telegram…",
+hi:"Hi! My name is",tp:"Topic",tk:"Task",dl:"Deadline",fab:"Message on Telegram",
+foot:"BismarckCode · texts for Telegram channels and technical support"}
+};
+const $=s=>document.querySelector(s);
+const cards=a=>a.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join("");
+const sec=(id,h,i,body)=>`<section id="${id}"><h2>${h}</h2>${i?`<p class="intro">${i}</p>`:""}${body}</section>`;
+function render(l){
+const t=D[l];document.documentElement.lang=l;document.title=t.title;
+document.querySelector('meta[name=description]').content=t.desc;
+document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
+$("#nav").innerHTML=t.nav.map(([h,n])=>`<a href="#${h}">${n}</a>`).join("");
+$("#fab").textContent=t.fab;$("#foot").textContent=t.foot;
+const iw=t.iL.map(([h,li])=>`<div class="card"><h3>${h}</h3><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+const ways=t.w.map(([a,b,u])=>`<a class="way" href="${u}" target="_blank" rel="noopener"><div><b>${a}</b><span>${b}</span></div></a>`).join("")+`<button type="button" class="way" id="cu" style="font:inherit;color:inherit;text-align:left;cursor:pointer"><div><b>${t.copyU}</b></div></button>`;
+const form=`<form id="f"><label>${t.fN}<input id="fn" autocomplete="name"></label><label>${t.fT}<select id="ft">${t.ty.map(x=>`<option>${x}</option>`).join("")}</select></label><label>${t.fM}<textarea id="fm" placeholder="${t.fMp}"></textarea></label><label>${t.fD}<input id="fd"></label><div class="row"><button class="btn" type="submit">${t.send}</button><button class="btn o" type="button" id="cp">${t.copy}</button></div><p id="st" role="status"></p></form>`;
+$("main").innerHTML=`<div class="hero"><div><p class="sub">${t.sub}</p><h1>${t.h1}</h1><p class="lead">${t.lead}</p><div class="row"><a class="btn" href="#contact">${t.b1}</a><a class="btn o" href="#texts">${t.b2}</a></div></div><div class="chat">${t.chat.map(([w,x])=>`<div class="m ${w}">${x}</div>`).join("")}</div></div>`
++sec("services",t.sH,t.sI,`<div class="grid">${cards(t.svc)}</div><div class="two" style="margin-top:14px">${iw}</div>`)
++sec("texts",t.tH,t.tI,`<div class="grid">${cards(t.txt)}</div>`)
++sec("process",t.pH,"",`<div class="grid steps">${cards(t.pr)}</div>`)
++sec("support",t.uH,t.uI,`<div class="grid">${cards(t.sup)}</div>`)
++sec("contact",t.cH,t.cI,`<div class="contact"><div class="ways">${ways}</div>${form}</div>`);
+const msg=()=>{const n=$("#fn").value.trim(),m=$("#fm").value.trim(),d=$("#fd").value.trim();
+return (n?`${t.hi} ${n}.\n`:"")+`${t.tp}: ${$("#ft").value}\n${t.tk}: ${m}`+(d?`\n${t.dl}: ${d}`:"")};
+const need=()=>{if(!$("#fm").value.trim()){$("#st").textContent=t.err;$("#fm").focus();return false}return true};
+$("#f").onsubmit=e=>{e.preventDefault();if(!need())return;$("#st").textContent=t.open;
+window.open(`https://t.me/${TG}?text=${encodeURIComponent(msg())}`,"_blank","noopener")};
+const copy=async(x,ok)=>{try{await navigator.clipboard.writeText(x);$("#st").textContent=ok}catch(e){$("#st").textContent=x}};
+$("#cp").onclick=()=>{if(need())copy(msg(),t.ok)};
+$("#cu").onclick=()=>copy("@"+TG,t.ok);
+}
+function pick(){let s;try{s=localStorage.getItem("lang")}catch(e){}
+return s||((navigator.language||"ru").toLowerCase().startsWith("ru")?"ru":"en")}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{try{localStorage.setItem("lang",b.dataset.l)}catch(e){}render(b.dataset.l)});
+render(pick());
+</script>
+</body>
+</html>
